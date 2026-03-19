@@ -1,0 +1,37 @@
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Code</th>
+                        <th>City</th>
+                        <th>Country</th>
+                        <th class="text-end">Parts</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in suppliers %}
+                    <tr>
+                        <td><a href="{% url 'suppliers:detail' s.pk %}" class="table-link fw-semibold">{{ s.name }}</a>
+                        </td>
+                        <td><code>{{ s.code|default:"—" }}</code></td>
+                        <td>{{ s.city|default:"—" }}</td>
+                        <td>{{ s.country|default:"—" }}</td>
+                        <td class="text-end">{{ s.part_count }}</td>
+                        <td>{% if s.is_active %}<span class="badge badge-active">Active</span>{% else %}<span
+                                class="badge badge-inactive">Inactive</span>{% endif %}</td>
+                        {% if user_perms.suppliers.update %}<td><a href="{% url 'suppliers:edit' s.pk %}" class="btn btn-sm btn-outline-primary"><i
+                                    class="bi bi-pencil"></i></a></td>{% endif %}
+                    </tr>
+                    {% empty %}<tr>
+                        <td colspan="7" class="text-center text-muted py-3">No suppliers found.</td>
+                    </tr>{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

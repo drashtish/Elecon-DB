@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Categories - Elecon HDB{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-tags me-2"></i>Categories</h1>
+    {% if user_perms.categories.create %}<a href="{% url 'parts:category_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add
+        Category</a>{% endif %}
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Code</th>
+                    <th>Description</th>
+                    <th class="text-end">Parts</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                <tr>
+                    <td class="fw-semibold">{{ cat.name }}</td>
+                    <td><code>{{ cat.code }}</code></td>
+                    <td>{{ cat.description|truncatechars:60|default:"—" }}</td>
+                    <td class="text-end">{{ cat.part_count }}</td>
+                    <td>{% if cat.is_active %}<span class="badge badge-active">Active</span>{% else %}<span
+                            class="badge badge-inactive">Inactive</span>{% endif %}</td>
+                    {% if user_perms.categories.update %}<td><a href="{% url 'parts:category_edit' cat.pk %}" class="btn btn-sm btn-outline-primary"><i
+                                class="bi bi-pencil"></i></a></td>{% endif %}
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">No categories yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

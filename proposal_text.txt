@@ -1,0 +1,143 @@
+Elecon Hydraulic Component Data
+Managemen t System
+Project Proposal Document
+Executive Summary
+This proposal outlines the development of a centralized web-based system to replace the
+current Excel-based hydraulic component data management. The new system will provide
+secure access, advanced search capabilities, and data integrity features that Excel cannot offer.
+Key Benefits: - Single source of truth for all hydraulic component data - Secure role-based
+access for different user types - Powerful search and filtering across all components - Complete
+audit trail of all data changes - Found ation for future inventory and procurement integration
+Current Challenges
+Challenge Impact
+Data spread across multiple Excel sheets Difficult to search across categories
+No access control Anyone can modify or delete data
+No audit trail Cannot track who changed what and when
+Data duplication Supplier info repeated in every sheet
+Version confusion Multiple copies of the file exist
+Limited concurrent access File locking issues when multiple users edit
+No validation rules Inconsistent data formats and errors2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 1/7
+Proposed Solution
+System Overview
+A web-based application accessible from any browser within the company network:
++------------------+     +------------------+     +------------------+
+|   Web Browser    |     |   Web Browser    |     |   Web Browser    |
+|   (Engineering)  |     |   (Management)   |     |   (Purchasing)   |
++--------+---------+     +--------+---------+     +--------+---------+
+         |                        |                        |
+         +------------------------+------------------------+
+                                  |
+                     +------------v------------+
+                     |    Elecon Parts System  |
+                     |    (Web Application)    |
+                     +------------+------------+
+                                  |
+                     +------------v------------+
+                     |    Centralized Database |
+                     |    (PostgreSQL)         |
+                     +-------------------------+
+Core Features2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 2/7
+Feature Description
+Parts Database Central repository for all hydraulic components (Pumps, Motors, Valves,
+Filters, Cylinders, Joysticks, etc.)
+Supplier
+ManagementMaintain supplier information in one place, linked to all their parts
+Machine Association Track which parts are used in which machines
+Technical
+SpecificationsStore pressure, flow, displacement, and other specifications with units
+Price Tracking Current prices with history of price changes
+Global Search Search across all categories by part number, name, supplier, or
+specifications
+Advanced Filters Filter by category, machine, supplier, price range, and technical specs
+Data Export Export filtered data to Excel and/or PDF for reporting
+Audit Logging Track all changes with user, timestamp, and old/new values
+Authentication and Security
+Login and Logout
+Feature Description
+Secure Login Username and password authentication with encrypted credentials
+Session Management Automatic logout after period of inactivity (configurable)
+Password Policy Minimum length, complexity requirements, expiry reminders
+Account Lockout Temporary lock after multiple failed login attempts
+Password Reset Self-service password reset via email verification
+Login History Track login times, locations, and failed attempts
+Security Measures2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 3/7
+Security Layer Protection
+Data Encryption All data transmitted over HTTPS (encrypted connection)
+Password Storage Passwords stored as secure hashes (never plain text)
+Session Security Secure cookies, session timeout, single-device login option
+Access Control Role-based permissions enforced on every action
+Audit Trail All data changes logged with user identity and timestamp
+Input Validation Protection against SQL injection and malicious input
+Backup System Regular automated backups with secure storage
+User Account Management (Admin Only)
+Create new user account s
+Assign and change user roles
+Activate or deactivate account s
+Reset user passwords
+View user activity logs
+User Roles and Access
+The system supports four user types with different access levels:
+Role Who Can Do
+Admin IT, System Owners Full access including user management and system
+configuration
+ManagerDepartment Heads,
+SupervisorsFull data access, approve changes, generate reports,
+view audit logs
+EngineerDesign Engineers,
+Maintenance StaffCreate and update parts, machines, and specifications
+Viewer Purchase Staff, Quality
+InspectorsView all data, generate reports (no editing)2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 4/7
+Data Migration
+All existing Excel data will be migrated to the new system:
+1. Data Extraction - Export all sheets from the Excel file
+2. Data Cleaning - Fix inconsistencies, duplicates, and formatting issues
+3. Validation - Verify data accuracy before import
+4. Import - Load cleaned data into the new database
+5. Verification - Confirm all data migrated correctly
+Your current data includes 1 Excel workbook with multiple category sheets (Pumps,
+Motors, Valves, Filters, Cylinders, Joysticks, etc.)
+Technology Stack
+ComponentTechnology Reason
+Database PostgreSQL Reliable, proven for enterprise data, excellent search
+capabilities
+Backend Django (Python) Rapid development, strong security features, easy
+maintenance
+Frontend HTML, CSS,
+BootstrapWorks on all browsers, responsive design
+Hosting On-premise server Data stays within company network
+Future Expansion
+The system is designed to support future additions:2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 5/7
+Future Module Description
+Inventory Tracking Track stock levels across warehouses, reorder alerts
+Maintenance Logs Record machine maintenance, parts used, downtime
+Purchase Workflow Purchase requests, approvals, order tracking
+Analytics Dashboard Visual charts for spending, supplier analysis, trends
+These modules can be added later without rebuilding the core system.
+Investment Summary
+Item Details
+Infrastructure PostgreSQL database server (can run on existing hardware)
+Ongoing Maintenance Minimal - occasional updates and backups
+Questions for Review
+Please consider the following before we proceed:
+1. User Accounts - How many users will need access? What are their roles?
+2. Category Structure - Should we keep the same categories as Excel (Pumps, Motors, Valves,
+Filters, Cylinders, Joysticks) or reorganize them?
+3. Technical Specifications - Which specifications are most important for searching? (e.g.,
+pressure, flow rate, displacement)
+4. Machine List - Do you have a list of machines/equipment to associate with parts?
+5. Supplier Information - What supplier details should we track beyond name and contact?
+6. Access Requirements - Should the system be accessible only within office network or also
+remotely?
+7. Reporting Needs - What reports do you need? (e.g., parts by supplier, price lists, machine
+parts lists)2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 6/7
+Next Steps
+1. Review this proposal and provide feedback on any changes needed
+2. Answer the questions listed above
+3. Approve the plan to begin development2/8/26, 12:16 AM Elecon System Proposal
+file:///C:/Users/priya/OneDrive/Documents/Elecon/Elecon_System_Proposal.html 7/7

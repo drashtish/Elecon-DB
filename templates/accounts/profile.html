@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Profile - Elecon HDB{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-person-circle me-2"></i>My Profile</h1>
+</div>
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="detail-section">
+            <div class="detail-label">Username</div>
+            <div class="detail-value">{{ user.username }}</div>
+            <div class="detail-label">Full Name</div>
+            <div class="detail-value">{{ user.get_full_name|default:"—" }}</div>
+            <div class="detail-label">Email</div>
+            <div class="detail-value">{{ user.email|default:"—" }}</div>
+            <div class="detail-label">Role</div>
+            <div class="detail-value"><span class="badge-category">{{ user.role.name|default:"No Role" }}</span></div>
+            <div class="detail-label">Department</div>
+            <div class="detail-value">{{ user.department|default:"—" }}</div>
+            <div class="detail-label">Member Since</div>
+            <div class="detail-value">{{ user.date_joined|date:"N j, Y" }}</div>
+            <div class="mt-3">
+                <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-key me-1"></i>Change Password
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-clock-history me-2"></i>Recent Login History</div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in login_history %}
+                        <tr>
+                            <td>{{ entry.timestamp|date:"M j, Y H:i" }}</td>
+                            <td><small>{{ entry.ip_address|default:"—" }}</small></td>
+                            <td>
+                                {% if entry.success %}
+                                <span class="badge-active">Success</span>
+                                {% else %}
+                                <span class="badge-inactive">Failed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">No login history yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

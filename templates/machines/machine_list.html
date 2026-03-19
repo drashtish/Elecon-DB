@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Machines - Elecon HDB{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-cpu me-2"></i>Machines <small class="text-muted fs-6">({{ total_count }})</small></h1>
+    {% if user_perms.machines.create %}<a href="{% url 'machines:create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Machine</a>{% endif %}
+</div>
+<div class="mb-3">
+    <form method="get" class="d-flex gap-2" style="max-width:400px;">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search machines..."
+               hx-get="{% url 'machines:list' %}" hx-trigger="keyup changed delay:300ms, search"
+               hx-target="#machine-results" hx-include="[name='q']" hx-push-url="true">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button>
+    </form>
+</div>
+<div id="machine-results">
+{% include 'machines/machine_list_partial.html' %}
+</div>
+{% endblock %}

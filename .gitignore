@@ -1,0 +1,48 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+
+# === Django ===
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/uploads/
+logs/*.log
+
+# === Environment ===
+.env
+.env.local
+.env.production
+venv/
+.venv/
+env/
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Tools ===
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# === Docker ===
+docker-compose.override.yml
+
+# === Node (if any frontend tooling added later) ===
+node_modules/

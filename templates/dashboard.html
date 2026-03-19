@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Elecon HDB{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-speedometer2 me-2"></i>Dashboard</h1>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-value">{{ total_parts }}</div>
+                    <div class="stat-label">Total Parts</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(99,102,241,0.15); color: #818cf8;">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-value">{{ total_suppliers }}</div>
+                    <div class="stat-label">Active Suppliers</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(168,85,247,0.15); color: #c084fc;">
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-value">{{ total_categories }}</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(34,197,94,0.15); color: #4ade80;">
+                    <i class="bi bi-tags"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-value">{{ total_machines }}</div>
+                    <div class="stat-label">Machines</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(251,146,60,0.15); color: #fb923c;">
+                    <i class="bi bi-cpu"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Category Distribution + Recent Parts -->
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-pie-chart me-2"></i>Parts by Category</span>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th class="text-end">Parts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in category_stats %}
+                        <tr>
+                            <td><span class="badge-category">{{ cat.name }}</span></td>
+                            <td class="text-end fw-semibold">{{ cat.part_count }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2" class="text-center text-muted py-3">No categories yet</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history me-2"></i>Recently Added Parts</span>
+                <a href="{% url 'parts:list' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Part No.</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Make</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for part in recent_parts %}
+                        <tr>
+                            <td><a href="{% url 'parts:detail' part.pk %}" class="table-link">{{ part.eimco_part_number|default:part.part_number }}</a></td>
+                            <td>{{ part.name|truncatechars:40 }}</td>
+                            <td><span class="badge-category">{{ part.category.name }}</span></td>
+                            <td>{{ part.make|default:"—" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">No parts yet.{% if user_perms.parts.create %} <a
+                                    href="{% url 'parts:create' %}">Add your first part</a>{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

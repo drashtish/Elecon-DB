@@ -1,0 +1,47 @@
+# Version control
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Dev database
+db.sqlite3
+db.sqlite3-journal
+
+# Docker
+Dockerfile
+docker-compose*.yml
+
+# Build artifacts
+staticfiles/
+htmlcov/
+.coverage
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Media uploads (mount as volume instead)
+media/uploads/
+
+# Logs (mount as volume instead)
+logs/
+
+# Documentation
+*.md
+LICENSE
